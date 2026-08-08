@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero Threats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #08070c;
+    --bg-2: #0f0c18;
+    --purple: #7c3aed;
+    --purple-bright: #a855f7;
+    --purple-dim: #4c1d95;
+    --text: #f4f2f8;
+    --text-dim: #a79fb5;
+    --mono: #c9b8e8;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 5vw;
+    background:
+      radial-gradient(ellipse 80% 60% at 15% 40%, rgba(124,58,237,0.20), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 85% 80%, rgba(168,85,247,0.14), transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  }
+
+  /* subtle grid, evokes network/security monitoring */
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 70% at 30% 40%, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 40%, black 20%, transparent 75%);
+    pointer-events: none;
+  }
+
+  /* scanning line — signature element: active threat-monitoring feel */
+  .scan-line{
+    position:absolute; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, transparent, var(--purple-bright), transparent);
+    opacity:0.55;
+    filter: blur(0.5px);
+    animation: scan 7s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes scan{
+    0%{ top:0%; opacity:0; }
+    8%{ opacity:0.55; }
+    50%{ opacity:0.55; }
+    92%{ opacity:0; }
+    100%{ top:100%; opacity:0; }
+  }
+
+  /* top-right small buttons */
+  .top-actions{
+    position: absolute;
+    top: 32px;
+    right: 5vw;
+    z-index: 5;
+    display: flex;
+    gap: 12px;
+  }
+  .btn-top{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(124,58,237,0.08);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .btn-top:hover{ border-color: var(--purple-bright); background: rgba(124,58,237,0.16); transform: translateY(-1px); }
+  .btn-top:focus-visible{ outline: 2px solid var(--purple-bright); outline-offset: 3px; }
+  .btn-top .dot{ width:6px; height:6px; border-radius:50%; background: var(--purple-bright); box-shadow: 0 0 8px var(--purple-bright); }
+  .btn-top.filled{
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    border: none;
+  }
+  .btn-top.filled:hover{ filter: brightness(1.1); }
+
+  /* left content block */
+  .hero-content{
+    position: relative;
+    z-index: 3;
+    max-width: 640px;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mono);
+    margin-bottom: 20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:''; width:20px; height:1px; background: var(--purple-bright);
+  }
+
+  .brand-name{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #ffffff 0%, #cbb8ef 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 24px;
+  }
+
+  .offer-text{
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.6;
+    color: var(--text-dim);
+    max-width: 520px;
+    margin-bottom: 36px;
+  }
+  .offer-text strong{ color: var(--text); font-weight: 600; }
+
+  .tags{
+    display:flex; flex-wrap: wrap; gap: 10px;
+  }
+  .tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--mono);
+    border: 1px solid rgba(124,58,237,0.35);
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: rgba(124,58,237,0.06);
+  }
+
+  /* bottom-right big CTA */
+  .btn-bottom{
+    position: absolute;
+    bottom: 40px;
+    right: 5vw;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 34px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, var(--purple) 0%, #9333ea 100%);
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 30px -6px rgba(124,58,237,0.6);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-bottom:hover{ transform: translateY(-2px); box-shadow: 0 12px 36px -6px rgba(168,85,247,0.75); }
+  .btn-bottom:focus-visible{ outline: 2px solid #fff; outline-offset: 3px; }
+  .btn-bottom svg{ width:18px; height:18px; }
+
+  @media (max-width: 720px){
+    .hero{ padding: 100px 6vw 140px; justify-content: flex-start; }
+    .btn-top{ top:20px; right:6vw; padding:8px 16px; font-size:13px; }
+    .btn-bottom{ position: static; margin-top: 40px; width: 100%; justify-content: center; }
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{
+    position: relative;
+    padding: 110px 6vw 130px;
+    background: var(--bg-2);
+    border-top: 1px solid rgba(124,58,237,0.2);
+  }
+  .services-head{
+    max-width: 640px;
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+  .services-head .eyebrow{ justify-content:center; }
+  .services-head h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .services-head p{ color: var(--text-dim); font-size: 16px; line-height: 1.6; }
+
+  .accordion{
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .service-item{
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 14px;
+    background: linear-gradient(180deg, rgba(124,58,237,0.05), transparent);
+    overflow: hidden;
+    transition: border-color .25s ease;
+  }
+  .service-item[data-open="true"]{
+    border-color: var(--purple-bright);
+    box-shadow: 0 0 30px -14px rgba(168,85,247,0.5);
+  }
+
+  .service-trigger{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 28px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+    text-align: left;
+  }
+  .service-trigger:focus-visible{ outline: 2px solid var(--purple-bright); outline-offset: -2px; }
+
+  .service-title{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .service-title .num{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--mono);
+    border: 1px solid rgba(124,58,237,0.35);
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: rgba(124,58,237,0.08);
+  }
+  .service-title h3{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .service-icon{
+    width: 34px; height: 34px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(124,58,237,0.1);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .service-icon::before,
+  .service-icon::after{
+    content:'';
+    position: absolute;
+    background: var(--purple-bright);
+    border-radius: 2px;
+    transition: transform .3s ease;
+  }
+  .service-icon::before{ width: 14px; height: 2px; }
+  .service-icon::after{ width: 2px; height: 14px; }
+  .service-item[data-open="true"] .service-icon::after{ transform: rotate(90deg) scaleY(0); }
+
+  .service-panel{
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s ease;
+  }
+  .service-panel-inner{ overflow: hidden; }
+  .service-item[data-open="true"] .service-panel{ grid-template-rows: 1fr; }
+
+  .service-panel p{
+    padding: 0 28px 26px 28px;
+    padding-left: 78px;
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 560px;
+  }
+
+  @media (max-width: 560px){
+    .service-panel p{ padding-left: 28px; }
+    .service-title h3{ font-size: 17px; }
+  }
+  /* ---------- SUPPORT / SUGGESTIONS ---------- */
+  .support{
+    position: relative;
+    padding: 110px 6vw 130px;
+    background: var(--bg);
+    border-top: 1px solid rgba(124,58,237,0.2);
+  }
+  .support-inner{
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .support-head{
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .support-head .eyebrow{ justify-content:center; }
+  .support-head h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .support-head p{ color: var(--text-dim); font-size: 16px; line-height: 1.6; }
+
+  .support-card{
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(124,58,237,0.06), transparent);
+    padding: 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* locked state */
+  .locked-state{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    padding: 20px 0;
+  }
+  .lock-icon{
+    width: 52px; height: 52px;
+    border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.45);
+    background: rgba(124,58,237,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lock-icon svg{ width: 22px; height: 22px; stroke: var(--purple-bright); }
+  .locked-state h3{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px; font-weight: 600;
+  }
+  .locked-state p{ color: var(--text-dim); font-size: 15px; max-width: 380px; line-height: 1.6; }
+
+  .login-btn{
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 30px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .login-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(168,85,247,0.6); }
+  .login-btn:focus-visible{ outline: 2px solid #fff; outline-offset: 3px; }
+
+  /* form state */
+  .suggestion-form{
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .support-card[data-unlocked="true"] .locked-state{ display:none; }
+  .support-card[data-unlocked="true"] .suggestion-form{ display:flex; }
+
+  .form-row label{
+    display:block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mono);
+    margin-bottom: 8px;
+  }
+  .form-row select,
+  .form-row textarea{
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(124,58,237,0.35);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    resize: vertical;
+  }
+  .form-row textarea{ min-height: 130px; }
+  .form-row select:focus-visible,
+  .form-row textarea:focus-visible{ outline: 2px solid var(--purple-bright); outline-offset: 1px; }
+
+  .submit-btn{
+    align-self: flex-start;
+    padding: 13px 28px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .submit-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(168,85,247,0.6); }
+
+  .form-success{
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+    color: var(--text);
+    font-size: 15px;
+  }
+  .form-success.show{ display: block; }
+  .form-success strong{ color: var(--purple-bright); }
+
+  /* ---------- PROMO / PRICING ---------- */
+  .promo{
+    position: relative;
+    padding: 110px 6vw 130px;
+    background: var(--bg-2);
+    border-top: 1px solid rgba(124,58,237,0.2);
+  }
+  .promo-head{
+    text-align:center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+  }
+  .promo-head .eyebrow{ justify-content:center; }
+  .promo-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .promo-head p{ color: var(--text-dim); font-size:16px; line-height:1.6; }
+
+  .plans{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  @media (max-width: 680px){ .plans{ grid-template-columns: 1fr; } }
+
+  .plan{
+    border-radius: 20px;
+    padding: 40px 36px;
+    border: 1px solid rgba(124,58,237,0.25);
+    background: linear-gradient(180deg, rgba(124,58,237,0.05), transparent);
+    display:flex; flex-direction:column;
+    position: relative;
+  }
+  .plan.premium{
+    border-color: var(--purple-bright);
+    background: linear-gradient(180deg, rgba(124,58,237,0.14), transparent);
+    box-shadow: 0 0 44px -14px rgba(168,85,247,0.5);
+  }
+  .plan-badge{
+    position:absolute; top:-13px; right: 32px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    padding: 5px 12px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color:#fff;
+  }
+  .plan-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing:0.1em; text-transform:uppercase;
+    color: var(--mono); margin-bottom: 12px;
+  }
+  .plan h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 24px; font-weight:700; margin-bottom: 6px;
+  }
+  .plan .price{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 40px; font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .plan .price span{
+    font-size: 15px; font-weight: 500; color: var(--text-dim);
+  }
+  .plan ul{ list-style:none; margin-bottom: 32px; flex-grow:1; }
+  .plan li{
+    font-size: 14.5px; color: var(--text-dim);
+    padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .plan li::before{
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--purple-bright);
+    margin-top: 7px; flex-shrink: 0;
+  }
+  .plan-btn{
+    display:block; text-align:center;
+    padding: 14px 0; border-radius: 999px;
+    font-family:'Inter', sans-serif; font-weight:600; font-size:15px;
+    text-decoration:none; color:#fff;
+    background: rgba(124,58,237,0.18); border: 1px solid rgba(168,85,247,0.4);
+    transition: background .2s ease, transform .2s ease;
+  }
+  .plan.premium .plan-btn{
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    border: none;
+  }
+  .plan-btn:hover{ background: rgba(124,58,237,0.3); transform: translateY(-1px); }
+  .plan.premium .plan-btn:hover{ filter: brightness(1.1); }
+  /* ---------- CLIENT TESTIMONIALS ---------- */
+  .testimonials{
+    position: relative;
+    padding: 110px 6vw 130px;
+    background: var(--bg);
+    border-top: 1px solid rgba(124,58,237,0.2);
+    overflow: hidden;
+  }
+  .testimonials-head{
+    text-align:center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+  }
+  .testimonials-head .eyebrow{ justify-content:center; }
+  .testimonials-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .testimonials-head p{ color: var(--text-dim); font-size:16px; line-height:1.6; }
+
+  .carousel{
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .carousel-track-wrap{ overflow: hidden; border-radius: 20px; }
+  .carousel-track{
+    display: flex;
+    transition: transform .45s cubic-bezier(.65,.05,.36,1);
+  }
+  .t-card{
+    flex: 0 0 100%;
+    padding: 44px 48px;
+    border: 1px solid rgba(124,58,237,0.25);
+    background: linear-gradient(180deg, rgba(124,58,237,0.07), transparent);
+    text-align: center;
+  }
+  .t-stars{
+    color: var(--purple-bright);
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+  .t-quote{
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 26px;
+    max-width: 540px;
+    margin-left: auto; margin-right: auto;
+  }
+  .t-name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15.5px;
+  }
+  .t-role{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--mono);
+    margin-top: 4px;
+  }
+
+  .carousel-arrow{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(124,58,237,0.1);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    backdrop-filter: blur(6px);
+  }
+  .carousel-arrow:hover{ background: rgba(124,58,237,0.22); border-color: var(--purple-bright); }
+  .carousel-arrow:focus-visible{ outline: 2px solid var(--purple-bright); outline-offset: 2px; }
+  .carousel-arrow svg{ width: 18px; height: 18px; }
+  .carousel-arrow.prev{ left: -66px; }
+  .carousel-arrow.next{ right: -66px; }
+
+  @media (max-width: 860px){
+    .carousel-arrow.prev{ left: 0; }
+    .carousel-arrow.next{ right: 0; }
+    .t-card{ padding: 40px 24px; }
+  }
+
+  .carousel-dots{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .carousel-dot{
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(124,58,237,0.3);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .carousel-dot[data-active="true"]{
+    background: var(--purple-bright);
+    transform: scale(1.3);
+  }
+  .carousel-dot:focus-visible{ outline: 2px solid var(--purple-bright); outline-offset: 2px; }
+  /* ---------- TEAM ---------- */
+  .team{
+    position: relative;
+    padding: 110px 6vw 130px;
+    background: var(--bg-2);
+    border-top: 1px solid rgba(124,58,237,0.2);
+  }
+  .team-head{
+    text-align:center;
+    max-width: 600px;
+    margin: 0 auto 56px;
+  }
+  .team-head .eyebrow{ justify-content:center; }
+  .team-head h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .team-head p{ color: var(--text-dim); font-size:16px; line-height:1.6; }
+
+  .team-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .member{
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(124,58,237,0.06), transparent);
+    padding: 30px 26px;
+    text-align: center;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .member:hover{ border-color: var(--purple-bright); transform: translateY(-3px); }
+
+  .avatar{
+    width: 62px; height: 62px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: #fff;
+    box-shadow: 0 8px 22px -8px rgba(168,85,247,0.6);
+  }
+
+  .member h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 16.5px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .member .roles{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+  }
+  .role-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    color: var(--mono);
+    border: 1px solid rgba(124,58,237,0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.08);
+  }
+  /* ---------- CONTACT / CTA ---------- */
+  .contact{
+    position: relative;
+    padding: 130px 6vw 110px;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 0%, rgba(124,58,237,0.22), transparent 65%),
+      var(--bg);
+    border-top: 1px solid rgba(124,58,237,0.2);
+  }
+  .contact .eyebrow{ justify-content:center; }
+  .contact h2{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 700;
+    max-width: 640px;
+    margin: 0 auto 18px;
+  }
+  .contact p{
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 480px;
+    margin: 0 auto 44px;
+    line-height: 1.6;
+  }
+
+  .contact-links{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 44px;
+  }
+  .contact-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.4);
+    background: rgba(124,58,237,0.08);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .contact-pill:hover{ border-color: var(--purple-bright); background: rgba(124,58,237,0.18); transform: translateY(-1px); }
+  .contact-pill svg{ width: 17px; height: 17px; stroke: var(--purple-bright); flex-shrink: 0; }
+
+  .contact-cta{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 36px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 10px 30px -8px rgba(124,58,237,0.6);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .contact-cta:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px -8px rgba(168,85,247,0.75); }
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{
+    background: var(--bg-2);
+    border-top: 1px solid rgba(124,58,237,0.2);
+    padding: 56px 6vw 32px;
+  }
+  .footer-top{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto 40px;
+  }
+  .footer-brand{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .footer-brand-desc{
+    color: var(--text-dim);
+    font-size: 14px;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+  .footer-col h4{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mono);
+    margin-bottom: 16px;
+  }
+  .footer-col ul{ list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a{
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color .2s ease;
+  }
+  .footer-col a:hover{ color: var(--purple-bright); }
+
+  .footer-social{ display: flex; gap: 10px; margin-top: 18px; }
+  .social-icon{
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(124,58,237,0.3);
+    background: rgba(124,58,237,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text);
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .social-icon:hover{ border-color: var(--purple-bright); background: rgba(124,58,237,0.18); }
+  .social-icon svg{ width: 16px; height: 16px; }
+
+  .footer-bottom{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .footer-bottom a{ color: var(--text-dim); text-decoration: none; }
+  .footer-bottom a:hover{ color: var(--purple-bright); }
+  /* ---------- VIDEO ---------- */
+  .video-section{
+    position: relative;
+    padding: 100px 6vw;
+    background: var(--bg);
+    border-top: 1px solid rgba(124,58,237,0.2);
+    text-align: center;
+  }
+  .video-section .eyebrow{ justify-content: center; }
+  .video-section h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3.6vw, 36px);
+    font-weight: 700;
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .video-frame{
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(124,58,237,0.3);
+    box-shadow: 0 20px 60px -20px rgba(124,58,237,0.5);
+    aspect-ratio: 16 / 9;
+    background: #000;
+    display: block;
+    text-decoration: none;
+  }
+  .video-frame img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.75;
+    transition: opacity .25s ease, transform .3s ease;
+  }
+  .video-frame:hover img{ opacity: 0.55; transform: scale(1.02); }
+
+  .play-btn{
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 12px 34px -8px rgba(168,85,247,0.75);
+    transition: transform .25s ease;
+  }
+  .video-frame:hover .play-btn{ transform: translate(-50%, -50%) scale(1.08); }
+  .play-btn svg{ width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
+
+  /* ---------- AUTH MODAL ---------- */
+  .auth-overlay{
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(4,3,7,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .auth-overlay.show{ display: flex; }
+
+  .auth-modal{
+    width: 100%;
+    max-width: 400px;
+    background: var(--bg-2);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 20px;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6);
+  }
+  .auth-close{
+    position: absolute; top: 18px; right: 18px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(124,58,237,0.3);
+    background: rgba(124,58,237,0.08);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .auth-close:hover{ border-color: var(--purple-bright); }
+  .auth-close svg{ width: 14px; height: 14px; }
+
+  .auth-tabs{
+    display: flex;
+    gap: 4px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 26px;
+  }
+  .auth-tab{
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .auth-tab[data-active="true"]{
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color: #fff;
+  }
+
+  .auth-title{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .auth-sub{
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .auth-form{ display: flex; flex-direction: column; gap: 16px; }
+  .auth-form.hidden{ display: none; }
+  .auth-form label{
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mono);
+    margin-bottom: 7px;
+  }
+  .auth-form input{
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid rgba(124,58,237,0.35);
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+  }
+  .auth-form input:focus-visible{ outline: 2px solid var(--purple-bright); outline-offset: 1px; }
+  .auth-submit{
+    margin-top: 6px;
+    padding: 13px 0;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--purple), #9333ea);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .auth-submit:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(168,85,247,0.6); }
+
+  .auth-note{
+    margin-top: 16px;
+    font-size: 12.5px;
+    color: var(--text-dim);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .btn-top.account{
+    background: rgba(124,58,237,0.15);
+    border-color: var(--purple-bright);
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="scan-line" aria-hidden="true"></div>
+
+  <div class="top-actions" id="top-actions">
+    <button class="btn-top" id="btn-login-open">
+      <span class="dot" aria-hidden="true"></span>
+      Prijava
+    </button>
+    <button class="btn-top filled" id="btn-register-open">
+      Registracija
+    </button>
+  </div>
+
+  <div class="hero-content">
+    <div class="eyebrow">Sistem aktivan &middot; 24/7 monitoring</div>
+    <h1 class="brand-name">Zero&nbsp;Threats</h1>
+    <p class="offer-text">
+      Mi smo <strong>Zero Threats</strong> — nudimo razne vidove podrške za vaš IT sistem:
+      <strong>čuvanje servera</strong>, <strong>obnovu</strong> i <strong>podršku 24/7</strong>,
+      kako bi vaše poslovanje ostalo bezbedno i dostupno u svakom trenutku.
+    </p>
+    <div class="tags">
+      <span class="tag">Čuvanje servera</span>
+      <span class="tag">Obnova podataka</span>
+      <span class="tag">Podrška 24/7</span>
+      <span class="tag">Cybersecurity</span>
+    </div>
+  </div>
+
+  <a href="#promo" class="btn-bottom">
+    Kupi program
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<section class="video-section">
+  <div class="eyebrow">Upoznajte nas</div>
+  <h2>Zašto vam je potreban pouzdan IT partner?</h2>
+  <a class="video-frame" href="https://app.heygen.com/videos/zero-threats-va-a-it-bezbednost-0ed3a738445b4694b76efbc6fa4dc48e" target="_blank" rel="noopener">
+    <img src="https://dynamic.heygen.ai/aws_pacific/avatar_tmp/6ad8927004a84b2e935aff0635a37c23/v4ad502c6ca0e486297a160734944ead5/0ed3a738445b4694b76efbc6fa4dc48e.jpeg" alt="Zero Threats - Vaša IT Bezbednost" loading="lazy">
+    <span class="play-btn" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+  </a>
+</section>
+
+<section class="services" id="services">
+  <div class="services-head">
+    <div class="eyebrow">Naše usluge</div>
+    <h2>Sve što vašem sistemu treba</h2>
+    <p>Kliknite na uslugu da vidite šta konkretno obuhvata.</p>
+  </div>
+
+  <div class="accordion">
+
+    <div class="service-item" data-open="false">
+      <button class="service-trigger" aria-expanded="false">
+        <div class="service-title">
+          <span class="num">01</span>
+          <h3>Održavanje servera</h3>
+        </div>
+        <span class="service-icon" aria-hidden="true"></span>
+      </button>
+      <div class="service-panel">
+        <div class="service-panel-inner">
+          <p>Redovno pratimo stanje vaših servera, primenjujemo bezbednosne izmene i optimizujemo performanse
+          kako bi sistem radio stabilno bez prekida. Sve provere i intervencije obavljamo bez uticaja na vaše poslovanje.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-item" data-open="false">
+      <button class="service-trigger" aria-expanded="false">
+        <div class="service-title">
+          <span class="num">02</span>
+          <h3>Podrška 24/7</h3>
+        </div>
+        <span class="service-icon" aria-hidden="true"></span>
+      </button>
+      <div class="service-panel">
+        <div class="service-panel-inner">
+          <p>Naš tim je dostupan u svakom trenutku, danju i noću, radnim danima i vikendom. Svaki problem
+          rešavamo brzo, bez čekanja na "radno vreme" — jer pretnje ne biraju kada će se pojaviti.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-item" data-open="false">
+      <button class="service-trigger" aria-expanded="false">
+        <div class="service-title">
+          <span class="num">03</span>
+          <h3>Obnova podataka</h3>
+        </div>
+        <span class="service-icon" aria-hidden="true"></span>
+      </button>
+      <div class="service-panel">
+        <div class="service-panel-inner">
+          <p>U slučaju gubitka ili oštećenja podataka, vraćamo vaš sistem u prethodno stanje uz redovne
+          bekap procedure. Cilj nam je da svaki incident rešimo brzo i uz minimalan zastoj u radu.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-item" data-open="false">
+      <button class="service-trigger" aria-expanded="false">
+        <div class="service-title">
+          <span class="num">04</span>
+          <h3>Cybersecurity</h3>
+        </div>
+        <span class="service-icon" aria-hidden="true"></span>
+      </button>
+      <div class="service-panel">
+        <div class="service-panel-inner">
+          <p>Štitimo vaš sistem od napada, upada i zloupotrebe podataka uz stalno praćenje pretnji.
+          Primenjujemo bezbednosne mere prilagođene vašem poslovanju, kako biste bili zaštićeni pre nego što problem uopšte nastane.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.service-trigger').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.service-item');
+      const isOpen = item.getAttribute('data-open') === 'true';
+      item.setAttribute('data-open', String(!isOpen));
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+</script>
+
+<section class="support">
+  <div class="support-inner">
+    <div class="support-head">
+      <div class="eyebrow">Predlozi i podrška</div>
+      <h2>Imate ideju za sajt?</h2>
+      <p>Javite nam šta vam treba ili šta biste želeli da dodamo. Da bismo znali kome da odgovorimo, potrebno je da budete prijavljeni.</p>
+    </div>
+
+    <div class="support-card" data-unlocked="false">
+
+      <div class="locked-state">
+        <div class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </div>
+        <h3>Prijavite se da ostavite predlog</h3>
+        <p>Predlozi i zahtevi za podršku dostupni su samo prijavljenim korisnicima, kako bismo mogli da vas kontaktiramo povodom vašeg predloga.</p>
+        <button class="login-btn" id="demo-login-btn" type="button">Prijavi se</button>
+      </div>
+
+      <form class="suggestion-form">
+        <div class="form-row">
+          <label for="topic">Vrsta predloga</label>
+          <select id="topic">
+            <option>Predlog za sajt</option>
+            <option>Tehnički problem</option>
+            <option>Pitanje o usluzi</option>
+            <option>Nešto drugo</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="message">Vaš predlog ili poruka</label>
+          <textarea id="message" placeholder="Opišite šta vam treba ili šta biste želeli da dodamo na sajt..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Pošalji predlog</button>
+      </form>
+
+      <div class="form-success" id="form-success">
+        Hvala na predlogu! <strong>Zabeležili smo vašu poruku</strong> i javićemo vam se uskoro.
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sprečava resetovanje stranice pri slanju forme (nema pravog backend-a još uvek)
+  document.querySelector('.suggestion-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.querySelector('.suggestion-form').style.display = 'none';
+    document.getElementById('form-success').classList.add('show');
+  });
+</script>
+
+<section class="promo" id="promo">
+  <div class="promo-head">
+    <div class="eyebrow">Programi</div>
+    <h2>Izaberite svoj program</h2>
+    <p>Dva nivoa zaštite, ista posvećenost. Izaberite šta odgovara vašem sistemu.</p>
+  </div>
+  <div class="plans">
+
+    <div class="plan">
+      <div class="plan-label">Program</div>
+      <h3>Osnovna</h3>
+      <div class="price">300€<span> / mesečno</span></div>
+      <ul>
+        <li>Nadzor 1 servera</li>
+        <li>Podrška radnim danima 9–17h</li>
+        <li>Nedeljni backup</li>
+        <li>Osnovni firewall nadzor</li>
+      </ul>
+      <a href="mailto:zerothreats@gmail.com?subject=Zainteresovan%20sam%20za%20Osnovnu%20verziju" class="plan-btn">Izaberi Osnovnu</a>
+    </div>
+
+    <div class="plan premium">
+      <span class="plan-badge">Preporučeno</span>
+      <div class="plan-label">Program</div>
+      <h3>Premium</h3>
+      <div class="price">600€<span> / mesečno</span></div>
+      <ul>
+        <li>Nadzor do 5 servera</li>
+        <li>Podrška 24/7</li>
+        <li>Dnevni backup + brzi oporavak</li>
+        <li>Aktivna cybersecurity zaštita</li>
+        <li>Mesečni bezbednosni izveštaj</li>
+      </ul>
+      <a href="mailto:zerothreats@gmail.com?subject=Zainteresovan%20sam%20za%20Premium%20verziju" class="plan-btn">Izaberi Premium</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="testimonials-head">
+    <div class="eyebrow">Reč klijenata</div>
+    <h2>Zadovoljni klijenti</h2>
+    <p>Evo šta kažu firme koje su nam poverile svoje servere i bezbednost.</p>
+  </div>
+
+  <div class="carousel">
+    <button class="carousel-arrow prev" aria-label="Prethodni klijent">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="carousel-track-wrap">
+      <div class="carousel-track" id="t-track">
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Otkako smo prešli na Zero Threats, nemamo više brige oko servera. Podrška odgovara brzo, čak i van radnog vremena.</p>
+          <div class="t-name">Marko Jovanović</div>
+          <div class="t-role">Vlasnik, digitalna agencija</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Premium paket se pokazao kao odlična investicija — dnevni backup nas je jednom doslovno spasao od gubitka podataka.</p>
+          <div class="t-name">Jelena Milić</div>
+          <div class="t-role">IT menadžer, veb prodavnica</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Konačno firma koja stvarno razume cybersecurity. Mesečni izveštaji nam pomažu da pratimo stanje sistema bez stresa.</p>
+          <div class="t-name">Nikola Petrović</div>
+          <div class="t-role">Direktor, softverska firma</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Podrška 24/7 nije samo marketinška fraza — zaista su nas zvali usred noći kada je nešto zapelo na serveru.</p>
+          <div class="t-name">Ana Radović</div>
+          <div class="t-role">Osnivač, startap</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Prešli smo sa osnovnog na premium paket nakon prvog meseca — razlika u brzini reagovanja je ogromna.</p>
+          <div class="t-name">Stefan Ilić</div>
+          <div class="t-role">Vlasnik, marketinška agencija</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Firewall nadzor i redovni backup su nam skinuli veliki teret sa pleća. Sada se fokusiramo samo na svoj posao.</p>
+          <div class="t-name">Milica Stanković</div>
+          <div class="t-role">Operativni direktor, logistička firma</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Komunikacija je uvek jasna i brza, bez nepotrebnog čekanja na odgovore. Preporučujem svima kojima je bezbednost prioritet.</p>
+          <div class="t-name">Aleksandar Đorđević</div>
+          <div class="t-role">Vlasnik, IT konsalting</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Imali smo pokušaj upada na sistem i tim je reagovao odmah — sprečili su problem pre nego što je uopšte postao ozbiljan.</p>
+          <div class="t-name">Ivana Kovačević</div>
+          <div class="t-role">Direktorka, fintech kompanija</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Nadzor nad sa pet servera nam je omogućio da skaliramo poslovanje bez brige o infrastrukturi.</p>
+          <div class="t-name">Filip Nikolić</div>
+          <div class="t-role">CTO, e-commerce platforma</div>
+        </div>
+
+        <div class="t-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-quote">Profesionalan tim koji zaista razume potrebe malih firmi. Cena je fer za ono što dobijamo zauzvrat.</p>
+          <div class="t-name">Tijana Popović</div>
+          <div class="t-role">Vlasnica, produkcijska kuća</div>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="carousel-arrow next" aria-label="Sledeći klijent">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <div class="carousel-dots" id="t-dots"></div>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById('t-track');
+  const cards = track.querySelectorAll('.t-card');
+  const dotsWrap = document.getElementById('t-dots');
+  const prevBtn = document.querySelector('.carousel-arrow.prev');
+  const nextBtn = document.querySelector('.carousel-arrow.next');
+  let index = 0;
+
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'carousel-dot';
+    dot.setAttribute('aria-label', `Idi na klijenta ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+  const dots = dotsWrap.querySelectorAll('.carousel-dot');
+
+  function render(){
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, i) => d.setAttribute('data-active', String(i === index)));
+  }
+  function goTo(i){
+    index = (i + cards.length) % cards.length;
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => goTo(index - 1));
+  nextBtn.addEventListener('click', () => goTo(index + 1));
+
+  render();
+</script>
+
+<section class="team" id="team">
+  <div class="team-head">
+    <div class="eyebrow">Naš tim</div>
+    <h2>Ljudi koji rade</h2>
+    <p>Upoznajte tim koji stoji iza Zero Threats.</p>
+  </div>
+
+  <div class="team-grid">
+
+    <div class="member">
+      <div class="avatar">FS</div>
+      <h3>Filip Stanišić</h3>
+      <div class="roles">
+        <span class="role-tag">Osnivač i vlasnik</span>
+        <span class="role-tag">Cybersecurity</span>
+      </div>
+    </div>
+
+    <div class="member">
+      <div class="avatar">NS</div>
+      <h3>Nenad Stanišić</h3>
+      <div class="roles">
+        <span class="role-tag">WebSite Administrator</span>
+        <span class="role-tag">Podrška</span>
+      </div>
+    </div>
+
+    <div class="member">
+      <div class="avatar">AS</div>
+      <h3>Andreja Stanišić</h3>
+      <div class="roles">
+        <span class="role-tag">IT Sektor</span>
+      </div>
+    </div>
+
+    <div class="member">
+      <div class="avatar">IB</div>
+      <h3>Ivana Burić</h3>
+      <div class="roles">
+        <span class="role-tag">IT Sektor</span>
+      </div>
+    </div>
+
+    <div class="member">
+      <div class="avatar">NS</div>
+      <h3>Nikola Stanišić</h3>
+      <div class="roles">
+        <span class="role-tag">Obnova podataka</span>
+      </div>
+    </div>
+
+    <div class="member">
+      <div class="avatar">ND</div>
+      <h3>Nemanja Đorđević</h3>
+      <div class="roles">
+        <span class="role-tag">Obnova podataka</span>
+      </div>
+    </div>
+
+    <div class="member">
+      <div class="avatar">GI</div>
+      <h3>Goran Ignjatović</h3>
+      <div class="roles">
+        <span class="role-tag">Podrška</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="eyebrow">Kontakt</div>
+  <h2>Spremni da zaštitite svoj sistem?</h2>
+  <p>Javite nam se i zakažite besplatnu konsultaciju — odgovaramo u najkraćem roku.</p>
+
+  <div class="contact-links">
+    <a href="mailto:zerothreats@gmail.com" class="contact-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      zerothreats@gmail.com
+    </a>
+    <a href="tel:+381601234567" class="contact-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +381 60 123 4567
+    </a>
+  </div>
+
+  <a href="mailto:zerothreats@gmail.com?subject=Zakazivanje%20konsultacije" class="contact-cta">
+    Zakaži konsultaciju
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Zero Threats</div>
+      <p class="footer-brand-desc">Čuvanje servera, podrška i cybersecurity zaštita za firme koje ne žele da rizikuju.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="#" class="social-icon" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigacija</h4>
+      <ul>
+        <li><a href="#services">Usluge</a></li>
+        <li><a href="#promo">Programi</a></li>
+        <li><a href="#team">Tim</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="mailto:zerothreats@gmail.com">zerothreats@gmail.com</a></li>
+        <li><a href="tel:+381601234567">+381 60 123 4567</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Zero Threats. Sva prava zadržana.</span>
+    <span><a href="#">Uslovi korišćenja</a> &nbsp;·&nbsp; <a href="#">Politika privatnosti</a></span>
+  </div>
+</footer>
+<!-- ---------- AUTH MODAL ---------- -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-modal">
+    <button class="auth-close" id="auth-close" aria-label="Zatvori">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="auth-tabs">
+      <button class="auth-tab" id="tab-login" data-active="true">Prijava</button>
+      <button class="auth-tab" id="tab-register" data-active="false">Registracija</button>
+    </div>
+
+    <div id="login-panel">
+      <div class="auth-title">Dobrodošli nazad</div>
+      <div class="auth-sub">Prijavite se na vaš Zero Threats nalog.</div>
+      <form class="auth-form" id="login-form">
+        <div>
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="vas@email.com">
+        </div>
+        <div>
+          <label for="login-pass">Lozinka</label>
+          <input type="password" id="login-pass" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="auth-submit">Prijavi se</button>
+      </form>
+    </div>
+
+    <div id="register-panel" style="display:none;">
+      <div class="auth-title">Napravite nalog</div>
+      <div class="auth-sub">Registrujte se da ostavljate predloge i pratite podršku.</div>
+      <form class="auth-form" id="register-form">
+        <div>
+          <label for="reg-name">Ime i prezime</label>
+          <input type="text" id="reg-name" required placeholder="Petar Petrović">
+        </div>
+        <div>
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required placeholder="vas@email.com">
+        </div>
+        <div>
+          <label for="reg-pass">Lozinka</label>
+          <input type="password" id="reg-pass" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="auth-submit">Registruj se</button>
+      </form>
+    </div>
+
+    <div class="auth-note">Demo prijava — nema pravog naloga niti baze još uvek. Bilo koji uneti podatak se prihvata.</div>
+  </div>
+</div>
+
+<script>
+  // ---------- AUTH STATE (u memoriji, bez pravog backend-a) ----------
+  let currentUser = null;
+
+  const overlay = document.getElementById('auth-overlay');
+  const tabLogin = document.getElementById('tab-login');
+  const tabRegister = document.getElementById('tab-register');
+  const loginPanel = document.getElementById('login-panel');
+  const registerPanel = document.getElementById('register-panel');
+  const topActions = document.getElementById('top-actions');
+  const supportCardEl = document.querySelector('.support-card');
+
+  function openModal(mode){
+    overlay.classList.add('show');
+    setTab(mode);
+  }
+  function closeModal(){ overlay.classList.remove('show'); }
+  function setTab(mode){
+    const isLogin = mode === 'login';
+    tabLogin.setAttribute('data-active', String(isLogin));
+    tabRegister.setAttribute('data-active', String(!isLogin));
+    loginPanel.style.display = isLogin ? 'block' : 'none';
+    registerPanel.style.display = isLogin ? 'none' : 'block';
+  }
+
+  document.getElementById('btn-login-open').addEventListener('click', () => openModal('login'));
+  document.getElementById('btn-register-open').addEventListener('click', () => openModal('register'));
+  document.getElementById('demo-login-btn').addEventListener('click', () => openModal('login'));
+  document.getElementById('auth-close').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  tabLogin.addEventListener('click', () => setTab('login'));
+  tabRegister.addEventListener('click', () => setTab('register'));
+
+  function onAuthSuccess(name){
+    currentUser = name || 'Korisnik';
+    closeModal();
+
+    // Ažurira dugmad gore desno: prikazuje ime naloga umesto Prijava/Registracija
+    topActions.innerHTML = `
+      <span class="btn-top account">${currentUser}</span>
+      <button class="btn-top" id="btn-logout">Odjava</button>
+    `;
+    document.getElementById('btn-logout').addEventListener('click', () => {
+      currentUser = null;
+      location.reload();
+    });
+
+    // Otključava formu za predloge
+    if (supportCardEl) supportCardEl.setAttribute('data-unlocked', 'true');
+  }
+
+  document.getElementById('login-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value;
+    onAuthSuccess(email.split('@')[0] || 'Korisnik');
+  });
+
+  document.getElementById('register-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('reg-name').value;
+    onAuthSuccess(name || 'Korisnik');
+  });
+</script>
+
+</body>
+</html>
